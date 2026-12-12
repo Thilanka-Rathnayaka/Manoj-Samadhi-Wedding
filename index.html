@@ -129,19 +129,23 @@ section{position:relative;padding:clamp(56px,9vw,110px) 20px}
 .env-stage.opened .flap{transform:rotateX(180deg);z-index:1}
 .env-stage.opened .flap i{background:linear-gradient(180deg,#0a4d1e,#1f8a3b)}
 
-.seal{position:absolute;left:50%;top:56%;z-index:6;width:clamp(78px,24%,108px);aspect-ratio:1;margin:0;padding:0;border:0;border-radius:50%;
-  transform:translate(-50%,-50%);background:none;cursor:pointer;
-  transition:transform .55s var(--ease),opacity .45s;-webkit-tap-highlight-color:transparent}
-.wax{position:absolute;left:-7%;top:-7%;width:114%;height:114%;overflow:visible;filter:drop-shadow(0 9px 10px rgba(0,30,10,.4))}
-.wax-gloss{position:absolute;left:-7%;top:-7%;width:114%;height:114%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.32),transparent 38%)}
-.seal-photo{position:absolute;inset:17%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2.5px #d9eec0,0 0 0 4.5px rgba(4,48,26,.55),inset 0 2px 6px rgba(0,0,0,.25);background:var(--cream)}
-.seal-photo img{width:100%;height:100%;object-fit:cover}
-.seal-tag{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);white-space:nowrap;padding:1px 12px 2px;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:12px;color:#fff;
-  background:linear-gradient(135deg,#1f8a3b,#0a4d1e);border:1.5px solid #d9eec0;border-radius:20px;box-shadow:0 3px 6px rgba(0,0,0,.3)}
-.seal::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--green-2);opacity:.6;animation:pulse 2.2s ease-out infinite}
-.seal:hover{transform:translate(-50%,-50%) scale(1.07)}
-.env-stage.opened .seal{transform:translate(-50%,-50%) scale(.2) rotate(40deg);opacity:0;pointer-events:none}
+.seal{position:absolute;left:50%;top:56%;z-index:6;width:clamp(112px,34%,160px);aspect-ratio:1;margin:0;padding:0;border:0;border-radius:50%;
+  transform:translate(-50%,-50%);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .5s var(--ease),opacity .5s ease .55s;animation:sealbeat 3.2s ease-in-out infinite}
+@keyframes sealbeat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.045)}}
+.seal .half{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+  filter:drop-shadow(0 6px 7px rgba(0,30,10,.4));transition:transform .85s cubic-bezier(.5,0,.2,1)}
+.seal .half.l{clip-path:polygon(0 0,52% 0,47% 14%,55% 28%,45% 42%,54% 57%,46% 71%,53% 86%,49% 100%,0 100%);transform-origin:20% 70%}
+.seal .half.r{clip-path:polygon(52% 0,100% 0,100% 100%,49% 100%,53% 86%,46% 71%,54% 57%,45% 42%,55% 28%,47% 14%);transform-origin:80% 70%}
+.seal::after{content:"";position:absolute;inset:-4%;border-radius:50%;border:2px solid var(--green-2);opacity:.55;animation:pulse 2.2s ease-out infinite;pointer-events:none}
+.seal::before{content:"";position:absolute;inset:6%;border-radius:50%;pointer-events:none;z-index:2;overflow:hidden;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.38) 50%,transparent 60%) -140% 0/220% 100% no-repeat;
+  mix-blend-mode:soft-light;animation:glint 4.2s ease-in-out infinite}
+@keyframes glint{0%,55%{background-position:-140% 0}100%{background-position:240% 0}}
+.seal:hover{animation-play-state:paused;transform:translate(-50%,-50%) scale(1.08)}
+.env-stage.opened .seal{animation:none;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+.env-stage.opened .seal .half.l{transform:translate(-34%,30%) rotate(-24deg)}
+.env-stage.opened .seal .half.r{transform:translate(34%,36%) rotate(26deg)}
 .gate-hint{margin-top:clamp(26px,5vh,40px);font-size:clamp(14px,2.4vw,17px);color:#2f5a3a;transition:opacity .5s}
 .gate-hint b{display:inline-block;animation:tap 1.6s ease-in-out infinite}
 @keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -388,14 +392,8 @@ footer p{color:#35603f;margin-top:6px}
       <div class="pocket"><i class="pl"></i><i class="pr"></i><i class="pb"></i></div>
       <div class="flap"><i></i></div>
       <button class="seal" id="seal" type="button" aria-label="මුද්‍රාව ඔබා ආරාධනය විවෘත කරන්න">
-        <svg class="wax" viewBox="0 0 100 100" aria-hidden="true">
-          <defs><radialGradient id="waxg" cx="34%" cy="28%" r="85%"><stop offset="0" stop-color="#52c474"/><stop offset=".42" stop-color="#11803a"/><stop offset="1" stop-color="#04301a"/></radialGradient></defs>
-          <path d="M99.05 50.00 L101.00 52.67 L99.97 55.25 L97.28 57.49 L95.38 59.65 L94.44 61.91 L93.56 64.15 L93.24 66.60 L93.94 69.56 L93.95 72.39 L91.48 73.95 L87.69 74.48 L85.16 75.55 L84.31 77.78 L83.69 80.33 L82.78 82.78 L81.98 85.52 L80.74 87.96 L78.08 88.64 L74.67 87.98 L72.21 88.46 L70.96 91.14 L69.70 94.25 L67.73 96.18 L65.38 97.35 L62.88 98.07 L60.07 97.35 L57.19 95.40 L54.70 94.71 L52.44 96.61 L50.00 98.92 L47.42 99.15 L44.98 97.75 L42.68 96.24 L40.53 94.53 L38.65 92.37 L36.58 91.31 L33.69 92.48 L30.41 93.99 L27.95 93.27 L26.54 90.64 L25.18 88.22 L23.39 86.63 L21.54 85.15 L19.35 84.04 L16.07 83.93 L12.48 83.78 L10.68 81.84 L10.95 78.37 L11.17 75.21 L9.96 73.11 L8.18 71.31 L6.58 69.33 L4.59 67.43 L2.61 65.40 L2.60 62.70 L4.89 59.59 L6.79 56.84 L6.21 54.60 L4.37 52.39 L3.26 50.00 L2.79 47.53 L2.48 45.01 L3.41 42.62 L6.01 40.65 L8.05 38.76 L7.46 36.18 L5.56 32.94 L4.99 29.96 L6.11 27.64 L7.67 25.56 L9.59 23.76 L12.30 22.61 L14.67 21.39 L15.28 18.74 L15.04 15.04 L16.18 12.43 L19.05 11.78 L22.21 11.75 L24.91 11.36 L27.49 11.01 L29.86 10.48 L31.50 8.46 L32.84 5.28 L34.92 3.59 L37.83 4.60 L40.70 6.26 L43.10 6.45 L45.33 5.60 L47.63 4.68 L50.00 3.13 L52.57 0.94 L55.23 0.26 L57.54 2.37 L59.53 5.16 L61.79 5.98 L64.55 5.22 L67.35 4.81 L70.01 5.05 L72.71 5.43 L74.92 6.83 L75.90 10.12 L76.32 13.77 L77.92 15.52 L80.94 15.63 L83.80 16.20 L85.57 17.97 L86.86 20.15 L87.84 22.51 L87.80 25.45 L87.42 28.40 L88.84 30.21 L92.37 31.13 L95.49 32.54 L96.37 34.93 L96.07 37.65 L95.98 40.23 L95.74 42.76 L95.32 45.24 L96.30 47.57Z" fill="url(#waxg)"/>
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#a8e0a4" stroke-opacity=".55" stroke-width="1.3"/>
-          <circle cx="50" cy="50" r="37.5" fill="none" stroke="#032a14" stroke-opacity=".5" stroke-width="1"/>
-        </svg><span class="wax-gloss"></span>
-        <span class="seal-photo"><img src="Assets/images/couple-seal.png" alt="මනෝජ් සහ සමාධි"></span>
-        <span class="seal-tag">M &amp; S</span>
+        <img class="half l" src="Assets/images/seal.png" alt="" draggable="false">
+        <img class="half r" src="Assets/images/seal.png" alt="" draggable="false">
       </button>
       <div class="sparkles" aria-hidden="true">
         <i style="--sx:-120px;--sy:-110px"></i><i style="--sx:130px;--sy:-120px"></i><i style="--sx:-60px;--sy:-170px"></i>
