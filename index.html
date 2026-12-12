@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>මනෝජ් සහ සමාධි — මංගල ආරාධනය</title>
+<meta name="description" content="මනෝජ් සහ සමාධිගේ මංගල්‍යයට ගෞරවනීය ආරාධනයයි. 2027 ජනවාරි 15 — Gonagama Hotel (Kelimune).">
+<meta name="theme-color" content="#0b6b2a">
+<meta property="og:title" content="මනෝජ් සහ සමාධි — මංගල ආරාධනය">
+<meta property="og:description" content="2027 ජනවාරි 15 · Gonagama Hotel (Kelimune)">
+<meta property="og:image" content="Assets/images/invcard.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#0b6b2a;
+  --green-2:#1f8a3b;
+  --green-3:#0a4d1e;
+  --lime:#9cc02c;
+  --cream:#f2efdc;
+  --cream-2:#faf8ec;
+  --gold:#b8963a;
+  --ink:#16361f;
+  --head:'Abhaya Libre','Noto Sans Sinhala',serif;
+  --body:'Noto Sans Sinhala','Abhaya Libre',sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);color:var(--ink);line-height:1.8;
+  background:
+    radial-gradient(900px 600px at 12% 8%, rgba(156,192,44,.14), transparent 60%),
+    radial-gradient(800px 700px at 90% 55%, rgba(11,107,42,.08), transparent 60%),
+    radial-gradient(700px 500px at 20% 95%, rgba(156,192,44,.12), transparent 60%),
+    var(--cream);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+
+/* ---------- paper texture ---------- */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .45  0 0 0 0 .2  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- fixed side lilies (like the card) ---------- */
+.side-lily{position:fixed;left:-30px;bottom:-20px;width:min(34vw,330px);z-index:0;pointer-events:none;opacity:.9;
+  transform-origin:50% 100%;animation:sway 9s ease-in-out infinite}
+.side-lily.r{left:auto;right:-60px;bottom:-40px;width:min(26vw,250px);opacity:.55;animation-delay:-4s;transform:scaleX(-1)}
+@keyframes sway{0%,100%{rotate:-1.2deg}50%{rotate:1.6deg}}
+@media (max-width:640px){.side-lily{width:46vw;opacity:.55;left:-14vw}.side-lily.r{display:none}}
+
+/* ---------- petals ---------- */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-6vh;left:var(--x);width:var(--s);height:var(--s);opacity:0;
+  animation:fall var(--d) linear var(--dl) infinite}
+.petal svg{width:100%;height:100%;display:block;animation:spin var(--sp) ease-in-out infinite alternate}
+@keyframes fall{0%{transform:translate3d(0,-6vh,0);opacity:0}8%{opacity:var(--o)}92%{opacity:var(--o)}100%{transform:translate3d(var(--dx),108vh,0);opacity:0}}
+@keyframes spin{from{transform:rotate(-40deg) scaleX(1)}to{transform:rotate(60deg) scaleX(.55)}}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:2}
+section{position:relative;padding:clamp(56px,9vw,110px) 20px}
+.wrap{max-width:760px;margin:0 auto;text-align:center}
+.title{font-family:var(--head);font-weight:800;color:var(--green);font-size:clamp(28px,5.4vw,44px);line-height:1.35;
+  text-shadow:0 1px 0 #fff,0 2px 8px rgba(255,255,255,.7)}
+.sub{color:#2f5a3a;font-size:clamp(15px,2.3vw,18px);margin-top:10px}
+
+.divider{display:block;width:min(420px,78%);height:auto;margin:22px auto}
+
+.reveal{opacity:0;transform:translateY(34px);filter:blur(6px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--rd,0s)}
+.reveal.in{opacity:1;transform:none;filter:none}
+
+/* ---------- SEALED ENVELOPE GATE ---------- */
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;overflow:hidden;
+  background:radial-gradient(circle at 50% 38%,#fbf9ee,var(--cream) 58%,#e3dfc2);
+  transition:opacity 1.1s var(--ease),visibility 1.1s,transform 1.4s var(--ease)}
+.gate.hide{opacity:0;visibility:hidden;transform:scale(1.18)}
+.gate::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(11,107,42,.55);pointer-events:none}
+.gate::after{content:"";position:absolute;inset:21px;border:1px solid rgba(184,150,58,.55);pointer-events:none}
+.gate .corner{position:absolute;width:clamp(70px,16vw,120px);height:auto;z-index:1}
+.gate .c1{top:8px;left:8px}.gate .c2{top:8px;right:8px;transform:scaleX(-1)}
+.gate .c3{bottom:8px;left:8px;transform:scaleY(-1)}.gate .c4{bottom:8px;right:8px;transform:scale(-1)}
+.gate-lily{position:absolute;bottom:-30px;left:-24px;width:min(30vw,230px);opacity:.9;transform-origin:50% 100%;animation:sway 9s ease-in-out infinite}
+.gate-lily.r{left:auto;right:-40px;transform:scaleX(-1);opacity:.55;animation-delay:-4s}
+.gate-inner{position:relative;z-index:2;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
+.gate-top{transition:opacity .6s,transform .8s var(--ease)}
+.gate-top small{display:block;color:#2f5a3a;font-size:clamp(14px,2.4vw,17px)}
+.gate-top h1{font-family:var(--head);font-weight:800;color:var(--green);font-size:clamp(34px,8vw,56px);line-height:1.25;text-shadow:0 2px 0 #fff,0 6px 16px rgba(11,107,42,.22)}
+.gate-top .gn{font-family:var(--head);font-weight:800;font-size:clamp(24px,5vw,34px);color:var(--green-3);margin-top:4px}
+.gate-top .gn i{font-style:normal;color:var(--gold);padding:0 .3em}
+
+.env-stage{position:relative;width:min(86vw,440px);aspect-ratio:7/5;margin:clamp(34px,7vh,60px) auto 0;perspective:1200px;
+  filter:drop-shadow(0 26px 30px rgba(10,77,30,.28));animation:envfloat 5s ease-in-out infinite}
+@keyframes envfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.env-stage.opened{animation:none}
+.env-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#cfe0a0,#b2cc72);box-shadow:inset 0 0 0 1.5px rgba(11,107,42,.55)}
+.letter{position:absolute;left:6%;right:6%;top:7%;height:88%;z-index:2;border-radius:4px;padding:5% 4%;text-align:center;
+  background:linear-gradient(170deg,#fffef6,#f2efdc);box-shadow:0 0 0 1px rgba(184,150,58,.7),0 6px 16px rgba(10,77,30,.2);
+  display:flex;flex-direction:column;justify-content:center;gap:2px;
+  transition:transform 1.3s var(--ease) .75s}
+.letter::before{content:"";position:absolute;inset:5px;border:1px solid rgba(11,107,42,.5);border-radius:2px}
+.letter .l1{font-family:var(--head);font-weight:800;color:var(--green);font-size:clamp(20px,5vw,30px);line-height:1.2}
+.letter .l2{font-family:var(--head);font-weight:800;color:var(--green-3);font-size:clamp(22px,5.6vw,34px);line-height:1.2}
+.letter .l2 i{font-style:normal;color:var(--gold);padding:0 .25em}
+.letter .l3{font-size:clamp(12px,2.6vw,15px);color:#2f5a3a}
+.env-stage.opened .letter{transform:translateY(-62%)}
+.pocket{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pocket i{position:absolute;inset:0}
+.pocket .pl{clip-path:polygon(0 0,50% 56%,0 100%);background:linear-gradient(90deg,#c3d98a,#d4e4a6)}
+.pocket .pr{clip-path:polygon(100% 0,50% 56%,100% 100%);background:linear-gradient(270deg,#c3d98a,#d4e4a6)}
+.pocket .pb{clip-path:polygon(0 100%,50% 56%,100% 100%);background:linear-gradient(0deg,#e1ecbb,#d9e7b0)}
+.pocket::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(11,107,42,.55)}
+.flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:4;transform-origin:50% 0;
+  transition:transform .95s var(--ease),z-index 0s .45s}
+.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#1f8a3b,#0a4d1e)}
+.flap::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);
+  background:radial-gradient(circle at 50% 0,rgba(255,255,255,.25),transparent 60%);z-index:1}
+.flap b{position:absolute;inset:0;clip-path:polygon(2% 0,98% 0,50% 96%);border:0;background:none;
+  box-shadow:none;outline:2px solid transparent}
+.env-stage.opened .flap{transform:rotateX(180deg);z-index:1}
+.env-stage.opened .flap i{background:linear-gradient(180deg,#0a4d1e,#1f8a3b)}
+
+.seal{position:absolute;left:50%;top:56%;z-index:6;width:clamp(78px,24%,108px);aspect-ratio:1;margin:0;padding:0;border:0;border-radius:50%;
+  transform:translate(-50%,-50%);background:none;cursor:pointer;
+  transition:transform .55s var(--ease),opacity .45s;-webkit-tap-highlight-color:transparent}
+.wax{position:absolute;left:-7%;top:-7%;width:114%;height:114%;overflow:visible;filter:drop-shadow(0 9px 10px rgba(0,30,10,.4))}
+.wax-gloss{position:absolute;left:-7%;top:-7%;width:114%;height:114%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.32),transparent 38%)}
+.seal-photo{position:absolute;inset:17%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2.5px #d9eec0,0 0 0 4.5px rgba(4,48,26,.55),inset 0 2px 6px rgba(0,0,0,.25);background:var(--cream)}
+.seal-photo img{width:100%;height:100%;object-fit:cover}
+.seal-tag{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);white-space:nowrap;padding:1px 12px 2px;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:12px;color:#fff;
+  background:linear-gradient(135deg,#1f8a3b,#0a4d1e);border:1.5px solid #d9eec0;border-radius:20px;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.seal::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--green-2);opacity:.6;animation:pulse 2.2s ease-out infinite}
+.seal:hover{transform:translate(-50%,-50%) scale(1.07)}
+.env-stage.opened .seal{transform:translate(-50%,-50%) scale(.2) rotate(40deg);opacity:0;pointer-events:none}
+.gate-hint{margin-top:clamp(26px,5vh,40px);font-size:clamp(14px,2.4vw,17px);color:#2f5a3a;transition:opacity .5s}
+.gate-hint b{display:inline-block;animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.gate.open .gate-hint,.gate.open .gate-top{opacity:0}
+.gate.open .gate-top{transform:translateY(-16px)}
+.sparkles{position:absolute;inset:0;pointer-events:none;z-index:7}
+.sparkles i{position:absolute;left:50%;top:56%;width:10px;height:10px;opacity:0;background:radial-gradient(circle,#fff,#bfe36a 55%,transparent 70%);border-radius:50%}
+.env-stage.opened .sparkles i{animation:spark 1.6s ease-out forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.6)}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:grid;place-items:center;padding:34px 18px}
+.hero-frame{position:relative;width:min(100%,640px);padding:clamp(54px,9vw,80px) clamp(20px,5vw,48px) clamp(48px,8vw,70px);text-align:center;
+  background:linear-gradient(170deg,rgba(255,255,255,.55),rgba(255,255,255,.15));
+  border:1.5px solid rgba(11,107,42,.6);border-radius:4px;box-shadow:0 20px 60px rgba(11,107,42,.12);backdrop-filter:blur(2px)}
+.hero-frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(184,150,58,.55);border-radius:2px;pointer-events:none}
+.hero-frame .corner{position:absolute;width:clamp(70px,16vw,110px);height:auto}
+.corner.c1{top:-6px;left:-6px}.corner.c2{top:-6px;right:-6px;transform:scaleX(-1)}
+.corner.c3{bottom:-6px;left:-6px;transform:scaleY(-1)}.corner.c4{bottom:-6px;right:-6px;transform:scale(-1)}
+.hero h2{font-family:var(--head);font-weight:800;color:var(--green);line-height:1.2;
+  font-size:clamp(46px,11vw,84px);text-shadow:0 2px 0 #fff,0 6px 18px rgba(11,107,42,.25)}
+.hero h2 span{display:inline-block;opacity:0;transform:translateY(24px) scale(.96);filter:blur(8px);animation:wordIn 1.2s var(--ease) forwards}
+.hero h2 span:nth-child(2){animation-delay:.35s}
+@keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+.to-line{font-family:var(--head);font-weight:800;color:var(--gold);font-size:clamp(22px,4.4vw,30px);margin-bottom:2px}
+.to-line[hidden]{display:none}
+.hero .lead{font-size:clamp(16px,2.6vw,20px);color:#2c5a38;margin-top:6px}
+.hero .names-mini{font-family:var(--head);font-weight:800;font-size:clamp(26px,5vw,36px);color:var(--green-3);margin-top:14px}
+.hero .names-mini i{font-style:normal;color:var(--gold);margin:0 .35em}
+.scroll-cue{margin-top:30px;display:inline-flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--green);font-size:14px}
+.scroll-cue span{width:24px;height:38px;border:2px solid var(--green);border-radius:14px;position:relative}
+.scroll-cue span::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--green);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}
+
+/* ---------- FAMILIES ---------- */
+.family p{font-family:var(--head);font-weight:700;font-size:clamp(20px,3.6vw,28px);color:var(--green);line-height:1.6}
+.family .rel{display:block;color:var(--green-3)}
+.family .block + .block{margin-top:34px}
+
+/* ---------- COUPLE ---------- */
+.couple{padding-top:30px}
+.couple-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(6px,3vw,26px);max-width:900px;margin:0 auto}
+.couple-name{font-family:var(--head);font-weight:800;color:var(--green);font-size:clamp(34px,8vw,72px);line-height:1.1;text-shadow:0 2px 0 #fff,0 6px 16px rgba(11,107,42,.25)}
+.couple-name.l{text-align:right}.couple-name.r{text-align:left}
+.couple-name small{display:block;font-family:var(--body);font-weight:500;font-size:clamp(11px,1.8vw,14px);letter-spacing:.04em;color:#4b6c54;text-shadow:none;margin-top:4px}
+
+.couple-pic{position:relative;display:block;width:clamp(130px,28vw,250px);height:auto;
+  animation:breathe 4.8s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(11,107,42,.2))}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.035)}}
+.couple-halo{position:relative}
+.couple-halo::before{content:"";position:absolute;inset:-18%;border-radius:50%;
+  background:radial-gradient(circle,rgba(156,192,44,.35),rgba(255,255,255,0) 66%);animation:halo 4.8s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.hearts i{position:absolute;left:50%;bottom:36%;width:14px;height:13px;opacity:0;animation:heart 3.8s ease-in infinite}
+.hearts i:nth-child(2){animation-delay:1.3s;left:44%}.hearts i:nth-child(3){animation-delay:2.4s;left:57%}
+@keyframes heart{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.9}100%{transform:translate(var(--hx,14px),-90px) scale(1.1);opacity:0}}
+.hearts i:nth-child(2){--hx:-26px}.hearts i:nth-child(3){--hx:28px}
+@media (max-width:560px){
+  .couple-grid{grid-template-columns:1fr;gap:0}
+  .couple-name.l,.couple-name.r{text-align:center}
+  .couple-halo{justify-self:center;order:-1;margin-bottom:6px}
+}
+
+.invite-text{font-family:var(--head);font-weight:700;font-size:clamp(18px,3.2vw,24px);color:var(--green);line-height:1.8;max-width:620px;margin:0 auto}
+.invite-text.big{color:var(--green-3);font-size:clamp(19px,3.4vw,26px)}
+.invite-text b{color:var(--gold)}
+
+/* ---------- COUNTDOWN ---------- */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,18px);max-width:560px;margin:28px auto 0}
+.cd-box{position:relative;padding:18px 4px 12px;border-radius:18px;color:#fff;overflow:hidden;
+  background:linear-gradient(160deg,var(--green-2),var(--green-3));box-shadow:0 12px 26px rgba(11,107,42,.28)}
+.cd-box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0,rgba(255,255,255,.28),transparent 55%)}
+.cd-box b{position:relative;display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(28px,7vw,48px);line-height:1.1}
+.cd-box span{position:relative;font-size:clamp(12px,2.2vw,15px);opacity:.9}
+.cd-note{margin-top:18px;color:#2f5a3a}
+
+/* ---------- DETAILS ---------- */
+.det-grid{display:grid;gap:16px;max-width:560px;margin:30px auto 0;text-align:left}
+.det{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:22px;
+  background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(232,240,206,.7));
+  border:1px solid rgba(11,107,42,.2);box-shadow:0 8px 24px rgba(11,107,42,.1);transition:transform .4s var(--ease),box-shadow .4s}
+.det:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,107,42,.18)}
+.det svg{flex:none;width:46px;height:46px}
+.det h3{font-family:var(--head);font-size:clamp(24px,5vw,34px);font-weight:800;color:var(--green);line-height:1.3}
+.det p{font-size:clamp(15px,2.6vw,18px);color:#244d2f}
+.det .en{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(22px,4.4vw,30px);color:var(--green-3);line-height:1.2}
+.det .en small{display:block;font-size:.62em;font-weight:600}
+.venue-pill{background:linear-gradient(135deg,#dfe9c0,#e9f0d4)}
+
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:50px;border:0;text-decoration:none;
+  font-size:16px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--green-2),var(--green-3));
+  box-shadow:0 8px 20px rgba(11,107,42,.3);transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,107,42,.4)}
+.btn.ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.btn.ghost:hover{background:var(--green);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- MAP ---------- */
+.map{width:min(100%,640px);margin:26px auto 0;border-radius:22px;overflow:hidden;border:2px solid rgba(11,107,42,.5);
+  box-shadow:0 0 0 6px rgba(255,255,255,.6),0 18px 40px rgba(11,107,42,.2);aspect-ratio:4/3}
+.map iframe{width:100%;height:100%;border:0}
+
+/* ---------- RSVP ---------- */
+.form{max-width:460px;margin:26px auto 0;display:grid;gap:12px;text-align:left}
+.form input,.form select{width:100%;padding:14px 18px;border-radius:14px;border:1.5px solid rgba(11,107,42,.35);
+  background:rgba(255,255,255,.85);font:inherit;font-size:16px;color:var(--ink);transition:border-color .25s,box-shadow .25s}
+.form input:focus,.form select:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(11,107,42,.15)}
+.form .two{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.form .btn{justify-content:center;width:100%}
+.contact{margin-top:20px;font-size:15px;color:#2f5a3a}
+.contact a{color:var(--green);font-weight:700;text-decoration:none}
+
+/* ---------- CARD ---------- */
+.grp{border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 4px}
+.grp legend{grid-column:1/-1;text-align:center;font-size:14px;color:#2f5a3a;margin-bottom:6px}
+.grp label{position:relative;cursor:pointer}
+.grp input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.grp span{display:block;text-align:center;padding:11px 6px;border-radius:14px;font-size:15px;font-weight:600;line-height:1.4;
+  background:rgba(255,255,255,.85);color:var(--green);border:1.5px solid rgba(11,107,42,.35);transition:all .25s var(--ease)}
+.grp input:checked + span{background:linear-gradient(135deg,var(--green-2),var(--green-3));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(11,107,42,.3)}
+.grp input:focus-visible + span{outline:3px solid rgba(11,107,42,.35);outline-offset:2px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two2 .btn{padding:12px 10px;font-size:14px;justify-content:center}
+.status{min-height:1.4em;text-align:center;font-size:14px;color:#2f5a3a}
+.card-shot{display:block;height:auto;background:var(--cream);width:min(100%,340px);margin:26px auto 0;border-radius:6px;cursor:zoom-in;
+  box-shadow:0 0 0 1px rgba(11,107,42,.3),0 24px 50px rgba(11,107,42,.25);transform:rotate(-1.5deg);transition:transform .5s var(--ease)}
+.card-shot:hover{transform:rotate(0) scale(1.03)}
+.lightbox{position:fixed;inset:0;z-index:150;background:rgba(5,30,12,.88);display:none;place-items:center;padding:16px;cursor:zoom-out}
+.lightbox.on{display:grid}
+.lightbox img{max-height:94vh;width:auto;border-radius:6px;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+
+/* ---------- FOOTER ---------- */
+footer{position:relative;z-index:2;text-align:center;padding:50px 20px 110px}
+footer .fn{font-family:var(--head);font-weight:800;font-size:clamp(28px,6vw,42px);color:var(--green)}
+footer p{color:#35603f;margin-top:6px}
+
+/* ---------- MUSIC ---------- */
+.music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:52px;height:52px;border-radius:50%;border:0;color:#fff;
+  background:linear-gradient(135deg,var(--green-2),var(--green-3));box-shadow:0 10px 24px rgba(11,107,42,.4);display:grid;place-items:center;transition:transform .3s}
+.music:hover{transform:scale(1.08)}
+.music svg{width:24px;height:24px}
+.music .off{display:none}.music.muted .on{display:none}.music.muted .off{display:block}
+.music:not(.muted)::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--green-2);opacity:.6;animation:pulse 2.4s ease-out infinite}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none;filter:none}
+  .hero h2 span{opacity:1;filter:none;transform:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- =============== SVG LIBRARY =============== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="spathe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f6f9e6"/>
+      <stop offset="1" stop-color="#b9d35a"/>
+    </linearGradient>
+    <linearGradient id="spatheIn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfeab0"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8db52a"/>
+      <stop offset="1" stop-color="#2d7a2f"/>
+    </linearGradient>
+
+    <!-- Calla lily -->
+    <symbol id="lily" viewBox="0 0 220 560">
+      <path d="M100 540 C96 440 98 360 110 280" fill="none" stroke="url(#stem)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M118 540 C126 450 140 380 150 300" fill="none" stroke="url(#stem)" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+      <!-- back petal -->
+      <path d="M140 30 C70 40 40 130 62 220 C74 268 112 290 138 262 C170 226 182 120 140 30Z" fill="url(#spathe)" stroke="#cfdca0" stroke-width="1.2"/>
+      <!-- front curl -->
+      <path d="M96 60 C40 90 28 190 70 262 C92 298 130 290 138 252 C106 252 84 200 92 140 C96 108 100 84 96 60Z" fill="url(#spatheIn)" stroke="#d7e3ae" stroke-width="1.2"/>
+      <path d="M96 60 C92 120 96 200 130 252" fill="none" stroke="#bcd16a" stroke-width="1.2" opacity=".7"/>
+      <!-- spadix -->
+      <ellipse cx="112" cy="170" rx="7" ry="38" fill="#e0b52e" transform="rotate(8 112 170)"/>
+      <ellipse cx="110" cy="160" rx="3" ry="22" fill="#f4d462" opacity=".8" transform="rotate(8 110 160)"/>
+    </symbol>
+
+    <!-- Corner flourish -->
+    <symbol id="corner" viewBox="0 0 120 120">
+      <g fill="none" stroke="#0b6b2a" stroke-width="1.6" stroke-linecap="round">
+        <path d="M4 116 C4 60 30 30 62 20 C84 14 104 10 116 4"/>
+        <path d="M4 116 C20 84 40 66 66 58"/>
+        <path d="M30 64 C22 48 28 34 44 30"/>
+        <path d="M58 36 C58 22 68 14 82 14"/>
+      </g>
+      <g fill="#1f8a3b" opacity=".85">
+        <path d="M30 64 C14 62 10 50 16 42 C28 44 34 54 30 64Z"/>
+        <path d="M62 20 C58 6 66 -2 78 2 C80 12 74 20 62 20Z"/>
+        <path d="M44 30 C34 22 36 10 46 6 C54 12 54 24 44 30Z"/>
+        <path d="M66 58 C58 70 44 72 36 66 C42 54 56 50 66 58Z"/>
+      </g>
+      <g fill="#9cc02c"><circle cx="100" cy="10" r="3.4"/><circle cx="12" cy="98" r="3.4"/><circle cx="34" cy="40" r="2.4"/></g>
+      <path d="M92 20 C96 12 106 12 108 20 C106 28 96 28 92 20Z" fill="#fff" stroke="#0b6b2a" stroke-width="1.2"/>
+    </symbol>
+
+    <!-- Ornamental divider -->
+    <symbol id="orn" viewBox="0 0 420 40">
+      <g fill="none" stroke="#0b6b2a" stroke-linecap="round">
+        <path d="M6 20 H170" stroke-width="1.5"/><path d="M250 20 H414" stroke-width="1.5"/>
+        <path d="M170 20 C182 6 194 6 202 16 C206 20 208 26 210 20 C212 26 214 20 218 16 C226 6 238 6 250 20" stroke-width="1.6"/>
+        <path d="M184 22 C176 32 190 36 196 28" stroke-width="1.4"/><path d="M236 22 C244 32 230 36 224 28" stroke-width="1.4"/>
+      </g>
+      <path d="M210 4 C216 12 216 16 210 22 C204 16 204 12 210 4Z" fill="#1f8a3b"/>
+      <circle cx="210" cy="30" r="3" fill="#9cc02c"/>
+      <circle cx="170" cy="20" r="3" fill="#0b6b2a"/><circle cx="250" cy="20" r="3" fill="#0b6b2a"/>
+    </symbol>
+
+    <symbol id="heart" viewBox="0 0 32 29"><path d="M16 29S1 18.6 1 9.6C1 4.3 5 1 9.4 1 12.6 1 15 2.8 16 5.4 17 2.8 19.4 1 22.6 1 27 1 31 4.3 31 9.6 31 18.6 16 29 16 29Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- =============== SEALED ENVELOPE GATE =============== -->
+<div class="gate" id="gate">
+  <svg class="corner c1" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="corner c2" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="corner c3" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="corner c4" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="gate-lily" viewBox="0 0 220 560" aria-hidden="true"><use href="#lily"/></svg>
+  <svg class="gate-lily r" viewBox="0 0 220 560" aria-hidden="true"><use href="#lily"/></svg>
+
+  <div class="gate-inner">
+    <div class="gate-top">
+      <small>ඔබට ආරාධනා පත්‍රයක් ලැබී ඇත</small>
+      <h1>සුභ ආරාධනයයි !</h1>
+      <div class="gn">මනෝජ් <i>&amp;</i> සමාධි</div>
+    </div>
+
+    <div class="env-stage" id="envStage">
+      <div class="env-back"></div>
+      <div class="letter">
+        <div class="l1">සුභ ආරාධනයයි !</div>
+        <div class="l2">මනෝජ් <i>&amp;</i> සමාධි</div>
+        <div class="l3">2027 · 01 · 15</div>
+      </div>
+      <div class="pocket"><i class="pl"></i><i class="pr"></i><i class="pb"></i></div>
+      <div class="flap"><i></i></div>
+      <button class="seal" id="seal" type="button" aria-label="මුද්‍රාව ඔබා ආරාධනය විවෘත කරන්න">
+        <svg class="wax" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><radialGradient id="waxg" cx="34%" cy="28%" r="85%"><stop offset="0" stop-color="#52c474"/><stop offset=".42" stop-color="#11803a"/><stop offset="1" stop-color="#04301a"/></radialGradient></defs>
+          <path d="M99.05 50.00 L101.00 52.67 L99.97 55.25 L97.28 57.49 L95.38 59.65 L94.44 61.91 L93.56 64.15 L93.24 66.60 L93.94 69.56 L93.95 72.39 L91.48 73.95 L87.69 74.48 L85.16 75.55 L84.31 77.78 L83.69 80.33 L82.78 82.78 L81.98 85.52 L80.74 87.96 L78.08 88.64 L74.67 87.98 L72.21 88.46 L70.96 91.14 L69.70 94.25 L67.73 96.18 L65.38 97.35 L62.88 98.07 L60.07 97.35 L57.19 95.40 L54.70 94.71 L52.44 96.61 L50.00 98.92 L47.42 99.15 L44.98 97.75 L42.68 96.24 L40.53 94.53 L38.65 92.37 L36.58 91.31 L33.69 92.48 L30.41 93.99 L27.95 93.27 L26.54 90.64 L25.18 88.22 L23.39 86.63 L21.54 85.15 L19.35 84.04 L16.07 83.93 L12.48 83.78 L10.68 81.84 L10.95 78.37 L11.17 75.21 L9.96 73.11 L8.18 71.31 L6.58 69.33 L4.59 67.43 L2.61 65.40 L2.60 62.70 L4.89 59.59 L6.79 56.84 L6.21 54.60 L4.37 52.39 L3.26 50.00 L2.79 47.53 L2.48 45.01 L3.41 42.62 L6.01 40.65 L8.05 38.76 L7.46 36.18 L5.56 32.94 L4.99 29.96 L6.11 27.64 L7.67 25.56 L9.59 23.76 L12.30 22.61 L14.67 21.39 L15.28 18.74 L15.04 15.04 L16.18 12.43 L19.05 11.78 L22.21 11.75 L24.91 11.36 L27.49 11.01 L29.86 10.48 L31.50 8.46 L32.84 5.28 L34.92 3.59 L37.83 4.60 L40.70 6.26 L43.10 6.45 L45.33 5.60 L47.63 4.68 L50.00 3.13 L52.57 0.94 L55.23 0.26 L57.54 2.37 L59.53 5.16 L61.79 5.98 L64.55 5.22 L67.35 4.81 L70.01 5.05 L72.71 5.43 L74.92 6.83 L75.90 10.12 L76.32 13.77 L77.92 15.52 L80.94 15.63 L83.80 16.20 L85.57 17.97 L86.86 20.15 L87.84 22.51 L87.80 25.45 L87.42 28.40 L88.84 30.21 L92.37 31.13 L95.49 32.54 L96.37 34.93 L96.07 37.65 L95.98 40.23 L95.74 42.76 L95.32 45.24 L96.30 47.57Z" fill="url(#waxg)"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#a8e0a4" stroke-opacity=".55" stroke-width="1.3"/>
+          <circle cx="50" cy="50" r="37.5" fill="none" stroke="#032a14" stroke-opacity=".5" stroke-width="1"/>
+        </svg><span class="wax-gloss"></span>
+        <span class="seal-photo"><img src="Assets/images/couple-seal.png" alt="මනෝජ් සහ සමාධි"></span>
+        <span class="seal-tag">M &amp; S</span>
+      </button>
+      <div class="sparkles" aria-hidden="true">
+        <i style="--sx:-120px;--sy:-110px"></i><i style="--sx:130px;--sy:-120px"></i><i style="--sx:-60px;--sy:-170px"></i>
+        <i style="--sx:70px;--sy:-160px"></i><i style="--sx:-170px;--sy:-40px"></i><i style="--sx:180px;--sy:-50px"></i>
+        <i style="--sx:0;--sy:-190px"></i><i style="--sx:-100px;--sy:60px"></i><i style="--sx:110px;--sy:70px"></i>
+      </div>
+    </div>
+
+    <p class="gate-hint"><b>👆</b> මුද්‍රාව ඔබා ආරාධනය විවෘත කරන්න</p>
+  </div>
+</div>
+
+<!-- decor -->
+<svg class="side-lily" viewBox="0 0 220 560" aria-hidden="true"><use href="#lily"/></svg>
+<svg class="side-lily r" viewBox="0 0 220 560" aria-hidden="true"><use href="#lily"/></svg>
+<div id="petals" aria-hidden="true"></div>
+
+<main>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-frame">
+      <svg class="corner c1"><use href="#corner"/></svg>
+      <svg class="corner c2"><use href="#corner"/></svg>
+      <svg class="corner c3"><use href="#corner"/></svg>
+      <svg class="corner c4"><use href="#corner"/></svg>
+      <h2><span>සුභ</span> <span>ආරාධනයයි&nbsp;!</span></h2>
+      <svg class="divider" viewBox="0 0 420 40"><use href="#orn"/></svg>
+      <p class="to-line" id="toLine" hidden></p>
+      <p class="lead">මංගල්‍යයට ඔබ සැමට ගෞරවනීය ආරාධනයයි</p>
+      <p class="names-mini">මනෝජ් <i>&amp;</i> සමාධි</p>
+      <button class="scroll-cue" id="cue" type="button" aria-label="පහළට යන්න"><span></span>පහළට</button>
+    </div>
+  </header>
+
+  <!-- FAMILIES -->
+  <section class="family" id="families">
+    <div class="wrap">
+      <div class="block reveal">
+        <p>තිසේරා මහත්මාගේ සහ එම මැතිනියගේ <span class="rel">ආදරණීය දියණිය</span></p>
+      </div>
+      <div class="block reveal" style="--rd:.15s">
+        <p>විමලරත්න මහත්මාගේ සහ එම මැතිනියගේ <span class="rel">ආදරණීය පුත්</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUPLE -->
+  <section class="couple">
+    <div class="couple-grid">
+      <div class="couple-name l reveal">මනෝජ්<small>මනාලයා</small></div>
+      <div class="couple-halo reveal" style="--rd:.15s">
+        <img class="couple-pic" src="Assets/images/couple.png" alt="මනෝජ් සහ සමාධි">
+        <div class="hearts" aria-hidden="true">
+          <i><svg viewBox="0 0 32 29" fill="#c0392b"><use href="#heart"/></svg></i>
+          <i><svg viewBox="0 0 32 29" fill="#1f8a3b"><use href="#heart"/></svg></i>
+          <i><svg viewBox="0 0 32 29" fill="#b8963a"><use href="#heart"/></svg></i>
+        </div>
+      </div>
+      <div class="couple-name r reveal" style="--rd:.3s">සමාධි<small>මනාලිය</small></div>
+    </div>
+    <svg class="divider reveal" viewBox="0 0 420 40"><use href="#orn"/></svg>
+  </section>
+
+  <!-- INVITATION TEXT -->
+  <section>
+    <div class="wrap">
+      <p class="invite-text reveal" style="margin-bottom:26px">සමඟ අතිනත ගැනීමේ ප්‍රීතිය නිමිත්තෙන් පැවැත්වෙන ප්‍රිය සම්භාෂණයට සහභාගී වන මෙන්</p>
+      <p class="invite-text big reveal" style="--rd:.12s">ඔබට කෙරෙන <b>ගෞරවනීය ආරාධනයයි.</b></p>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section id="countdown">
+    <div class="wrap">
+      <h2 class="title reveal">සුභ මොහොත උදාවන තුරු</h2>
+      <div class="cd reveal" style="--rd:.1s" id="cd">
+        <div class="cd-box"><b id="cdD">00</b><span>දින</span></div>
+        <div class="cd-box"><b id="cdH">00</b><span>පැය</span></div>
+        <div class="cd-box"><b id="cdM">00</b><span>මිනිත්තු</span></div>
+        <div class="cd-box"><b id="cdS">00</b><span>තත්පර</span></div>
+      </div>
+      <p class="cd-note reveal" id="cdNote">පෝරුවේ චාරිත්‍ර ආරම්භ වන තුරු</p>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section id="details">
+    <div class="wrap">
+      <h2 class="title reveal">මංගල උත්සව විස්තර</h2>
+      <svg class="divider reveal" viewBox="0 0 420 40"><use href="#orn"/></svg>
+
+      <div class="det-grid">
+        <div class="det reveal">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#0b6b2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="9" width="38" height="34" rx="5"/><path d="M5 19H43M15 4V13M33 4V13"/>
+            <g fill="#0b6b2a" stroke="none"><circle cx="15" cy="27" r="2"/><circle cx="24" cy="27" r="2"/><circle cx="33" cy="27" r="2"/><circle cx="15" cy="35" r="2"/><circle cx="24" cy="35" r="2"/><circle cx="33" cy="35" r="2"/></g>
+          </svg>
+          <div><h3>ජනවාරි 15 &nbsp;2027</h3></div>
+        </div>
+
+        <div class="det reveal" style="--rd:.1s">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#0b6b2a" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="24" cy="24" r="19"/><path d="M24 12V24L32 29"/>
+          </svg>
+          <div>
+            <h3>පෙ.ව. 8.00 සිට ප.ව. 4.00 දක්වා</h3>
+            <p>(පෝරුවේ චාරිත්‍ර පෙ.ව. 9.05)</p>
+          </div>
+        </div>
+
+        <div class="det venue-pill reveal" style="--rd:.2s">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#0b6b2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 44S9 30 9 19a15 15 0 0 1 30 0c0 11-15 25-15 25Z" fill="#0b6b2a" fill-opacity=".9"/><circle cx="24" cy="19" r="5.5" fill="#fff" stroke="none"/>
+          </svg>
+          <div><p style="font-size:14px;color:#3b6a46">ස්ථානය</p>
+            <div class="en">Gonagama Hotel <small>(Kelimune)</small></div></div>
+        </div>
+
+        <div class="det reveal" style="--rd:.3s">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#0b6b2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="19"/>
+            <path d="M17 14.5c-1 .6-2.6 2-2.4 4.4.5 5.4 6.4 12.1 12 13.8 2.4.7 4-.7 4.6-1.8l.6-1.8-4.6-2.6-2.2 1.6c-2.4-1-4.6-3.2-5.6-5.6l1.6-2.2-2.4-4.6Z" fill="#0b6b2a" stroke="none"/>
+          </svg>
+          <div><h3 style="font-family:'Playfair Display',serif;font-style:italic">071 7933 602</h3></div>
+        </div>
+      </div>
+
+      <div class="btn-row reveal">
+        <a class="btn" href="tel:+94717933602">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+          අමතන්න
+        </a>
+        <button class="btn ghost" id="calBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          දින දර්ශනයට එක් කරන්න
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map">
+    <div class="wrap">
+      <h2 class="title reveal">අප හමුවන ස්ථානය</h2>
+      <p class="sub reveal">Gonagama Hotel, Kelimune — ඔබ පැමිණෙන තෙක් අපි බලා සිටින්නෙමු</p>
+      <div class="map reveal" style="--rd:.1s">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Gonagama Hotel, Kelimune map"
+          src="https://www.google.com/maps?q=Gonagama+Hotel+Kelimune+Sri+Lanka&output=embed"></iframe>
+      </div>
+      <div class="btn-row reveal">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Gonagama+Hotel+Kelimune+Sri+Lanka">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4ZM14 14v-3H10v3H8v-4a1 1 0 0 1 1-1h5V6l4 4-4 4Z"/></svg>
+          මාර්ගය බලන්න
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp">
+    <div class="wrap">
+      <h2 class="title reveal">ඔබගේ පැමිණීම දන්වන්න</h2>
+      <p class="sub reveal">වට්ස්ඇප් හරහා පහසුවෙන් දන්වන්න</p>
+      <form class="form reveal" id="rsvpForm" style="--rd:.1s">
+        <input id="rName" type="text" placeholder="ඔබගේ නම" required autocomplete="name">
+        <div class="two">
+          <select id="rAtt" required>
+            <option value="" disabled selected>සහභාගී වේද?</option>
+            <option value="yes">සතුටින් සහභාගී වෙමි</option>
+            <option value="no">කනගාටුවෙන් සහභාගී විය නොහැක</option>
+          </select>
+          <input id="rGuests" type="number" min="1" max="10" value="1" aria-label="සහභාගී වන සංඛ්‍යාව">
+        </div>
+        <button class="btn" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.500 2 12 2Zm4.9 14c-.2.6-1.200 1.200-1.700 1.200-.5.100-1 .1-1.700-.1-3-1.200-4.900-4.200-5-4.400-.2-.2-1.200-1.600-1.200-3s.7-2 1-2.300c.3-.3.600-.3.800-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .500l-.3.400-.4.400c-.1.100-.3.300-.1.600.7 1.100 1.600 2 2.700 2.500.3.200.5.100.6-.1l.8-.9c.2-.2.400-.2.600-.1l1.900.9c.2.100.4.200.4.300 0 .2 0 .8-.2 1.200Z"/></svg>
+          වට්ස්ඇප් හරහා දන්වන්න
+        </button>
+      </form>
+      <p class="contact reveal">හෝ කෙලින්ම අමතන්න — <a href="tel:+94717933602">071 7933 602</a></p>
+    </div>
+  </section>
+
+  <!-- CARD -->
+  <section id="card">
+    <div class="wrap">
+      <h2 class="title reveal">ඔබගේ පෞද්ගලික ආරාධනා පත්‍රය</h2>
+      <p class="sub reveal">ඔබගේ නම ඇතුළත් කර, ඔබටම ලියූ ආරාධනා පත්‍රය බාගන්න</p>
+      <form class="form reveal" id="cardForm" style="--rd:.1s">
+        <fieldset class="grp" id="grp">
+          <legend>ආරාධනය ලැබෙන්නේ කාටද?</legend>
+          <label><input type="radio" name="grp" value="1" checked><span>ඔබට</span></label>
+          <label><input type="radio" name="grp" value="2"><span>ඔබ දෙපළට</span></label>
+          <label><input type="radio" name="grp" value="3"><span>පවුලේ සැමට</span></label>
+        </fieldset>
+        <input id="cName" type="text" maxlength="40" placeholder="ආරාධිතයාගේ නම" autocomplete="off" required>
+        <button class="btn" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          පත්‍රය බාගන්න
+        </button>
+        <div class="two2">
+          <button class="btn ghost" id="linkBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+            සබැඳිය පිටපත් කරන්න
+          </button>
+          <button class="btn ghost" id="shareBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></svg>
+            යවන්න / බෙදාගන්න
+          </button>
+        </div>
+        <p class="status" id="cardStatus" role="status"></p>
+      </form>
+      <canvas class="card-shot reveal" id="cardCanvas" width="887" height="1774" aria-label="මනෝජ් සහ සමාධිගේ මංගල ආරාධනා පත්‍රය"></canvas>
+      <p class="sub reveal" style="font-size:14px">විශාල කර බැලීමට පත්‍රය ඔබන්න</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="divider" viewBox="0 0 420 40"><use href="#orn"/></svg>
+  <p class="fn">මනෝජ් &amp; සමාධි</p>
+  <p>ඔබගේ පැමිණීම අපගේ මංගල්‍යයට ආශිර්වාදයකි.</p>
+</footer>
+
+<div class="lightbox" id="lightbox"><img id="lbImg" alt="ආරාධනා පත්‍රය"></div>
+
+<!-- MUSIC -->
+<audio id="bgm" loop preload="auto"><source src="Assets/music/bg_music.mp3" type="audio/mpeg"></audio>
+<button class="music muted" id="musicBtn" type="button" aria-label="සංගීතය නවතන්න / ධාවනය කරන්න">
+  <svg class="on" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4Z"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.800" fill="none" stroke-linecap="round"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4Z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<script src="Assets/js/card-data.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- Sealed envelope + music ---------- */
+  var gate = $('gate'), stage = $('envStage'), audio = $('bgm'), mBtn = $('musicBtn');
+  function openGate(){
+    if(stage.classList.contains('opened')) return;
+    stage.classList.add('opened');
+    gate.classList.add('open');
+    try{
+      audio.volume = .6;
+      var p = audio.play();
+      if(p && p.then) p.then(function(){ mBtn.classList.remove('muted'); }).catch(function(){ mBtn.classList.add('muted'); });
+    }catch(e){}
+    setTimeout(function(){ gate.classList.add('hide'); document.body.classList.remove('locked'); }, 2900);
+    setTimeout(function(){ gate.style.display = 'none'; }, 4400);
+  }
+  $('seal').addEventListener('click', openGate);
+  stage.addEventListener('click', openGate);
+
+  mBtn.addEventListener('click', function(){
+    if(audio.paused){ audio.play().then(function(){ mBtn.classList.remove('muted'); }).catch(function(){}); }
+    else { audio.pause(); mBtn.classList.add('muted'); }
+  });
+
+  /* ---------- Smooth scroll cue ---------- */
+  $('cue').addEventListener('click', function(){ $('families').scrollIntoView({behavior:'smooth'}); });
+
+  /* ---------- Scroll reveal ---------- */
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else items.forEach(function(el){ el.classList.add('in'); });
+
+  /* ---------- Falling petals / hearts ---------- */
+  (function(){
+    var box = $('petals');
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var w = innerWidth, n = w < 640 ? 14 : w < 1100 ? 22 : 30;
+    var cols = ['#ffffff','#e9f2c4','#9cc02c','#1f8a3b','#d8c27a'];
+    for(var i = 0; i < n; i++){
+      var el = document.createElement('div'); el.className = 'petal';
+      var s = 12 + Math.random()*16, c = cols[Math.floor(Math.random()*cols.length)];
+      var heart = Math.random() < .2;
+      el.style.setProperty('--x', (Math.random()*100)+'vw');
+      el.style.setProperty('--s', s+'px');
+      el.style.setProperty('--d', (13+Math.random()*13)+'s');
+      el.style.setProperty('--dl', (-Math.random()*26)+'s');
+      el.style.setProperty('--dx', ((Math.random()-.5)*160)+'px');
+      el.style.setProperty('--sp', (2.5+Math.random()*3)+'s');
+      el.style.setProperty('--o', (.45+Math.random()*.4).toFixed(2));
+      el.innerHTML = heart
+        ? '<svg viewBox="0 0 32 29"><path d="M16 29S1 18.6 1 9.6C1 4.3 5 1 9.4 1 12.6 1 15 2.8 16 5.4 17 2.8 19.4 1 22.6 1 27 1 31 4.3 31 9.6 31 18.6 16 29 16 29Z" fill="#c0392b" opacity=".8"/></svg>'
+        : '<svg viewBox="0 0 32 32"><path d="M16 2C10 8 6 12 6 18a10 10 0 0 0 20 0c0-6-4-10-10-16Z" fill="'+c+'" stroke="#9cc02c" stroke-width=".8"/></svg>';
+      box.appendChild(el);
+    }
+  })();
+
+  /* ---------- Countdown (Poruwa 09:05 AM, 15 Jan 2027, Sri Lanka time) ---------- */
+  (function(){
+    var target = new Date('2027-01-15T09:05:00+05:30').getTime();
+    var end = new Date('2027-01-15T16:00:00+05:30').getTime();
+    var d=$('cdD'),h=$('cdH'),m=$('cdM'),s=$('cdS'),note=$('cdNote');
+    function pad(n){ return String(n).padStart(2,'0'); }
+    function tick(){
+      var now = Date.now(), diff = target - now;
+      if(diff <= 0){
+        d.textContent=h.textContent=m.textContent=s.textContent='00';
+        note.textContent = now < end ? 'අද තමයි ඒ සුභ දවස! පෝරුවේ චාරිත්‍ර ආරම්භයි 🌿' : 'මංගල්‍යය සාර්ථකව පැවැත්විණි. ඔබගේ ආශිර්වාදයට ස්තූතියි!';
+        clearInterval(t); return;
+      }
+      d.textContent = pad(Math.floor(diff/864e5));
+      h.textContent = pad(Math.floor(diff/36e5)%24);
+      m.textContent = pad(Math.floor(diff/6e4)%60);
+      s.textContent = pad(Math.floor(diff/1e3)%60);
+    }
+    tick(); var t = setInterval(tick, 1000);
+  })();
+
+  /* ---------- Add to calendar (.ics) ---------- */
+  $('calBtn').addEventListener('click', function(){
+    var ics = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding Invitation//SI','BEGIN:VEVENT',
+      'UID:manoj-samadhi-20270115@wedding',
+      'DTSTAMP:20261212T000000Z',
+      'DTSTART:20270115T023000Z','DTEND:20270115T103000Z',
+      'SUMMARY:මනෝජ් සහ සමාධිගේ මංගල්‍යය',
+      'LOCATION:Gonagama Hotel\\, Kelimune',
+      'DESCRIPTION:පෝරුවේ චාරිත්‍ර පෙ.ව. 9.05 | දුරකථන: 071 7933 602',
+      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:හෙට මංගල්‍යයයි','END:VALARM',
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'}));
+    a.download = 'Manoj-Samadhi-Wedding.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* ---------- RSVP -> WhatsApp ---------- */
+  $('rsvpForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('rName').value.trim(), att = $('rAtt').value, g = $('rGuests').value || '1';
+    if(!name || !att) return;
+    var msg = 'ආයුබෝවන්! මම ' + name + '.\nමනෝජ් සහ සමාධිගේ මංගල්‍යය සඳහා:\n' +
+      (att === 'yes' ? 'සතුටින් සහභාගී වෙමි (සංඛ්‍යාව: ' + g + ').' : 'කනගාටුවෙන් සහභාගී විය නොහැක.');
+    window.open('https://wa.me/94717933602?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
+  /* ---------- Personalised card ---------- */
+  var cv = $('cardCanvas'), ctx = cv.getContext('2d'), cName = $('cName'), stat = $('cardStatus');
+  var NAME_CX = 458, NAME_CY = 1101, NAME_MAXW = 600;     // sits on the dotted line (y≈1128) above the 'ඔබට / ඔබ දෙපළට / පවුලේ සැමට' text
+  // x-ranges of each printed option on the card (card pixel space 887x1774) and the strike-through height
+  var GROUPS = {1:[146,215], 2:[254,421], 3:[459,644]}, STRIKE_Y = 1163;
+  function grp(){ var r = document.querySelector('input[name=grp]:checked'); return r ? r.value : '0'; }
+  var cardImg = new Image(), cardReady = false;
+  var FONT = '"Abhaya Libre","Noto Sans Sinhala","Playfair Display",serif';
+
+  function drawCard(){
+    if(!cardReady) return;
+    cv.width = cardImg.naturalWidth; cv.height = cardImg.naturalHeight;
+    ctx.drawImage(cardImg, 0, 0);
+    var kk = cv.width / 887, sel = grp();
+    if(sel !== '0'){                                   // strike out the groups that do not apply
+      ctx.save(); ctx.strokeStyle = '#0b6b2a'; ctx.lineWidth = 3.4 * kk; ctx.lineCap = 'round';
+      Object.keys(GROUPS).forEach(function(g){
+        if(g === sel) return;
+        var a = GROUPS[g][0] - 5, b = GROUPS[g][1] + 5, y = STRIKE_Y * kk;
+        ctx.beginPath(); ctx.moveTo(a*kk, y + 1.5*kk); ctx.lineTo(b*kk, y - 1.5*kk); ctx.stroke();
+      });
+      ctx.restore();
+    }
+    var name = cName.value.trim();
+    if(!name) return;
+    var k = cv.width / 887, fs = 46 * k;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    do{ ctx.font = '800 ' + fs + 'px ' + FONT; if(ctx.measureText(name).width <= NAME_MAXW*k || fs <= 22*k) break; fs -= 1; }while(true);
+    var x = NAME_CX*k, y = NAME_CY*k;
+    ctx.lineWidth = fs * .13; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.strokeText(name, x, y);   // soft white edge like the card text
+    ctx.shadowColor = 'rgba(11,107,42,.25)'; ctx.shadowBlur = fs * .12;
+    ctx.fillStyle = '#0b6b2a'; ctx.fillText(name, x, y);
+    ctx.shadowBlur = 0;
+  }
+  function redraw(){
+    var n = cName.value.trim() || 'අ';
+    var loads = [document.fonts.load('800 40px "Abhaya Libre"', n), document.fonts.load('800 40px "Noto Sans Sinhala"', n)];
+    Promise.all(loads).catch(function(){}).then(drawCard);
+  }
+  cardImg.onload = function(){ cardReady = true; redraw(); };
+  cardImg.src = window.CARD_DATA || 'Assets/images/invcard.png';
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawCard);
+  cName.addEventListener('input', redraw);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=grp]'), function(r){ r.addEventListener('change', drawCard); });
+
+  function say(t){ stat.textContent = t; }
+  function safeFile(n){ return (n.replace(/[\\\/:*?"<>|]+/g,'').trim() || 'Guest') + ' - Wedding Invitation.png'; }
+  function toBlob(cb){
+    try{ cv.toBlob(function(b){ cb(b); }, 'image/png'); }
+    catch(e){ cb(null); }
+  }
+  $('cardForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = cName.value.trim(); if(!n) return;
+    drawCard();
+    toBlob(function(b){
+      if(!b){ say('බාගත කළ නොහැකි විය. කරුණාකර පිටුව නැවත පූරණය කර උත්සාහ කරන්න.'); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = safeFile(n);
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      say('බාගත කරන ලදී. ස්තූතියි, ' + n + '!');
+    });
+  });
+
+  function personalLink(){
+    var base = location.href.split('#')[0].split('?')[0];
+    var n = cName.value.trim();
+    return n ? base + '?to=' + encodeURIComponent(n) + '&g=' + grp() : base;
+  }
+  $('linkBtn').addEventListener('click', function(){
+    var l = personalLink();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(l).then(function(){ say('සබැඳිය පිටපත් කරන ලදී'); }, function(){ say(l); });
+    } else say(l);
+  });
+  $('shareBtn').addEventListener('click', function(){
+    var n = cName.value.trim();
+    var text = (n ? n + ' ට, ' : '') + 'මනෝජ් සහ සමාධිගේ මංගල්‍යයට ගෞරවනීය ආරාධනයයි. 2027 ජනවාරි 15 · Gonagama Hotel (Kelimune)';
+    drawCard();
+    toBlob(function(b){
+      try{
+        if(b && n && navigator.canShare){
+          var f = new File([b], safeFile(n), {type:'image/png'});
+          if(navigator.canShare({files:[f]})){ navigator.share({files:[f], title:'මංගල ආරාධනය', text:text}).catch(function(){}); return; }
+        }
+      }catch(err){}
+      if(navigator.share){ navigator.share({title:'මංගල ආරාධනය', text:text, url:personalLink()}).catch(function(){}); }
+      else window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + personalLink()), '_blank', 'noopener');
+    });
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb = $('lightbox');
+  cv.addEventListener('click', function(){ $('lbImg').src = cv.toDataURL('image/jpeg', .92); lb.classList.add('on'); });
+  lb.addEventListener('click', function(){ lb.classList.remove('on'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lb.classList.remove('on'); });
+
+  /* ---------- ?to=Name personal link ---------- */
+  try{
+    var to = new URLSearchParams(location.search).get('to');
+    if(to){
+      to = to.trim().slice(0, 40);
+      var tl = $('toLine'); tl.textContent = 'ආදරණීය ' + to + ','; tl.hidden = false;
+      cName.value = to;
+      var gq = new URLSearchParams(location.search).get('g'), gr = gq && document.querySelector('input[name=grp][value="' + gq + '"]');
+      if(gr) gr.checked = true;
+      redraw();
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
